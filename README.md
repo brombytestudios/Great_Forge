@@ -1,47 +1,64 @@
-# Great Forge
+![PoV Great Forge](https://cdn.hexium.gg/upload/3521/images/e9606bda61b04c737fdb3e45.png)
 
-BepInEx and Jötunn mod for Valheim: one compact building where you craft the recipes of twelve equipment stations in the usual crafting window.
+# PoV Great Forge
+
+> **Unofficial sub mod** by Valheim_Senfdeckel. It is not part of Path of Valheiman and is not made, supported or endorsed by treextr or by the authors of the other mods it works with.
+
+A buildable **Great Forge**: one compact building that crafts the recipes of thirteen equipment stations in the normal crafting window (more can be added in the config). Made for Path of Valheiman, but it also runs without it.
 
 ## Features
 
-- A filter bar above the crafting window with one button per station (and "All"); locked stations are dimmed with a lock and their tier. The bar remembers your last choice per player.
-- Upgrade in seven tiers, one per biome (Meadows to Ashlands), paid with materials of that biome. At tier X the forge can do what the real stations and their upgrades could do with material up to biome X. Higher recipes show as locked.
-- Default stations: Workbench, Forge, Black Forge, Galdr Table, Artisan Table and further stations added by other mods. Cooking, brewing, Stonecutter and PoV's Rune Carver are not included; the Essence Cauldron and Doctor Desk can be added in the config.
-- Recipes themselves are not changed (station, level and ingredients stay).
-- Upgrade costs are kept per building; when you deconstruct it, the upgrade materials come back too.
-- Own model; works with SeneaL UI's crafting window or Valheim's.
-
-## Requirements
-
-- Valheim with BepInEx and Jötunn.
-- Path of Valheiman and SeneaL UI are optional (soft dependencies).
-
-Unofficial add-on for Path of Valheiman by treextr, not affiliated with or endorsed by treextr. It ships no Path of Valheiman code or graphics and hooks into PoV at runtime. SeneaL UI and the station mods are separate mods and are not affiliated with this plugin.
+- A filter bar above the crafting window with one button per station (and "All"). Locked stations are dimmed with a lock and their tier. The bar remembers your last choice.
+- Seven upgrade tiers, one per biome (Meadows to Ashlands), paid with materials of that biome. At tier X the forge can do what the real stations and their upgrades could do with materials up to biome X. Higher recipes show as locked.
+- Default stations: Workbench, Forge, Black Forge, Galdr Table, Artisan Table, and the stations of Therzie's Armory/Warfare and Dreanegade's mods (Hunter Table, Munitions Bench, Warrior Forge, Magic Weaver, Artisan Workshop, Naval Workbench) when those mods are installed.
+- **Other mods' stations:** add their prefab names to `[Stations] Included`. Tiers and recipe levels are computed at runtime from the station, its extensions and the biome of the ingredients; overrides exist for stations and materials the table gets wrong. Mods with their own crafting window (not Valheim's recipes and stations) are not covered.
+- Recipes themselves are not changed (station, level and ingredients stay). Cooking, brewing, the Stonecutter and PoV's Rune Carver are not included.
+- Paid upgrade materials come back when you deconstruct the forge.
+- Own model. Works with SeneaL UI's crafting window or Valheim's.
 
 ## Installation
 
-Put the DLL (with its asset files) into `BepInEx/plugins/Great_Forge/`.
+Install with a mod manager (for example Gale), or put the DLL into `BepInEx/plugins/Valheim_Senfdeckel-PoV_Great_Forge/`.
 
-Install on the server and on every player; Jötunn checks this when you connect.
+**Install on the server and on every player.** Jötunn checks this when you connect. Gameplay settings are admin-only and synced from the server.
 
 ## Configuration
 
-`BepInEx/config/senfdeckel.greatforge.cfg`. Gameplay values are admin-only and synced from the server (descriptions in the file are in German):
+`BepInEx/config/senfdeckel.greatforge.cfg` (the descriptions in the file are in German for now):
 
 | Section | Setting | Default | Meaning |
 |---|---|---|---|
-| Stations | Included | (station list) | Prefab names of the stations whose recipes it offers; order = filter bar |
-| Stations | Tier overrides | (empty) | Tier (1-7) per station level instead of the computed one |
-| Materials | Biome overrides | (empty) | Biome (1-7) for materials the built-in table does not know |
-| Tiers | Tier 1 to 7 | per tier | Build cost (tier 1) and upgrade costs, as `Prefab:Amount` lists |
+| Stations | Included | station list | Prefab names of the stations whose recipes it offers; order = filter bar |
+| Stations | Tier overrides | empty | Tier (1-7) per station level, e.g. `HunterTable_DO=4;4,5,5` |
+| Materials | Biome overrides | empty | Biome (1-7) for materials the built-in table does not know |
+| Tiers | `Tier 1 (Meadows)` to `Tier 7 (Ashlands)` | per tier | Build cost (tier 1) and upgrade costs as `Prefab:Amount` lists |
 | Piece | Build station | piece_workbench | Station needed in range to build it |
 | Piece | Require roof | false | Whether it needs a roof like the workbench |
-| Model | Normal maps | true | Own normal maps on the model (visual only, per player) |
+| Model | Normal maps | true | Detail normal maps on the model (visual only) |
+
+## Compatibility
+
+- Requires Jötunn. Path of Valheiman (6.0.16 or 7.0.2 beta) and SeneaL UI are optional.
+- Tested in game with 1.0.2; 1.0.3 only doubles the upgrade costs (old configs are migrated).
+- In use on our server with the stations of the default list; other station mods are not tested yet.
+- **Do not remove the mod while Great Forges are built.** They become invisible.
+
+## Credits
+
+- [Path of Valheiman](https://valheim.hexium.gg/mods/treextr/PathOfValheiman) by treextr. This is an **unofficial add-on**, not affiliated with or endorsed by treextr. It ships no Path of Valheiman code or graphics and hooks into PoV at runtime.
+- Icons and models are original work, rendered with the author's own tools.
+
+## Download
+
+Releases are on Hexium: https://valheim.hexium.gg/mods/Valheim_Senfdeckel/PoV_Great_Forge
 
 ## Building
 
-C# 5, compiled with `csc` from .NET Framework 4 via `Build-GreatForge.ps1`. The script expects a local Valheim dedicated server with BepInEx and PoV next to the Tools folder; adjust the paths to build elsewhere. Tests are in `test/`.
+C# 5, compiled with `csc` from .NET Framework 4 by the `Build-*.ps1` script in this repository. The script expects a
+local Valheim dedicated server with BepInEx (and Path of Valheiman where needed) in a `server` folder next to the
+`Tools` folder this project came from; adjust the paths to build elsewhere. Offline tests, where present, are in `test/`.
 
 ## License
 
-All rights reserved. The source is published for reading and reference; no permission is granted to copy, modify or redistribute it.
+All rights reserved. The source is published for reading and reference; no permission is granted to copy, modify or
+redistribute it. See `LICENSE`.
