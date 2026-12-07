@@ -38,7 +38,7 @@ Install with a mod manager (for example Gale), or put the DLL into `BepInEx/plug
 
 ## Compatibility
 
-- Requires Jötunn. Path of Valheiman (6.0.16, or the 7.0.2 and 7.2.1 betas) and SeneaL UI are optional.
+- Requires Jötunn. Path of Valheiman (6.0.16, or the 7.0.2, 7.2.1 and 7.3.0 betas) and SeneaL UI are optional.
 - Tested in game with 1.0.2; 1.0.3 only doubles the upgrade costs (old configs are migrated).
 - In use on our server with the stations of the default list; other station mods are not tested yet.
 - **Do not remove the mod while Great Forges are built.** They become invisible.
